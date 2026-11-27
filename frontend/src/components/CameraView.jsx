@@ -14,6 +14,7 @@ export default function CameraView({
   perJoint, jointColors,
   ghostLandmarks, problemJoints,
   feedbackCue, refinedLandmarks,
+  isUpperBodyOnly = false,
 }) {
   const videoRef  = useRef(null);
   const canvasRef = useRef(null);
@@ -47,7 +48,7 @@ export default function CameraView({
         const rawLm  = detect(video);
         const dispLm = refinedLandmarks ?? rawLm;
         draw(canvas, video, dispLm, ghostLandmarks, jointColors, problemJoints, feedbackCue, statusColor);
-        const visible = isFullyVisible(rawLm);
+        const visible = isFullyVisible(rawLm, isUpperBodyOnly);
         if (t - lastSent.current >= FRAME_MS) {
           lastSent.current = t;
           onFrame?.(

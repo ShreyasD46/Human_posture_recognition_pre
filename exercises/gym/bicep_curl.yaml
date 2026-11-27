@@ -5,39 +5,41 @@ muscle_groups: [biceps, brachialis, forearms]
 difficulty: beginner
 camera_view: front
 min_detection_confidence: 0.55
-required_joints: [left_elbow, left_shoulder]
-instructions: "Stand tall with dumbbells at your sides. Keeping your upper arms pinned to your ribs, curl the weight up until your forearm is almost vertical (under 30 degrees), then lower under control."
+required_joints: [left_elbow, right_elbow, left_shoulder, right_shoulder]
+instructions: "Stand tall with dumbbells at your sides. Keeping your upper arms pinned to your ribs, curl the weight up until your forearm is near your shoulder, then lower under control."
 
 phases:
   - id: ready
     description: Arms fully extended at side
     target_angles:
-      left_elbow: { ideal: 168.0, tolerance: 12.0, weight: 1.0 }
+      left_elbow: { ideal: 168.0, tolerance: 15.0, weight: 0.5 }
+      right_elbow: { ideal: 168.0, tolerance: 15.0, weight: 0.5 }
     transition:
       next_phase: curling
-      condition: "left_elbow < 140"
+      condition: "left_elbow < 140 or right_elbow < 140"
 
   - id: curling
     description: Lifting weight upward
     transition:
       next_phase: contracted
-      condition: "left_elbow < 35"
+      condition: "left_elbow < 48 or right_elbow < 48"
       rollback_phase: ready
-      rollback_condition: "left_elbow > 155"
+      rollback_condition: "left_elbow > 155 and right_elbow > 155"
 
   - id: contracted
     description: Peak bicep squeeze
     target_angles:
-      left_elbow: { ideal: 30.0, tolerance: 15.0, weight: 1.0 }
+      left_elbow: { ideal: 35.0, tolerance: 15.0, weight: 0.5 }
+      right_elbow: { ideal: 35.0, tolerance: 15.0, weight: 0.5 }
     transition:
       next_phase: lowering
-      condition: "left_elbow > 45"
+      condition: "left_elbow > 55 or right_elbow > 55"
 
   - id: lowering
     description: Controlled eccentric lowering
     transition:
       next_phase: ready
-      condition: "left_elbow > 160"
+      condition: "left_elbow > 155 or right_elbow > 155"
 
 rep_rules:
   count_on_phase: ready
@@ -54,7 +56,7 @@ rep_rules:
 form_rules:
   - id: elbow_drift
     joint: left_shoulder
-    condition: "left_shoulder > 45"
+    condition: "left_shoulder > 50 and right_shoulder > 50"
     severity: moderate
     feedback: "Fix Form: Keep your elbows pinned to your sides, don't swing"
     weight: 0.35
@@ -62,7 +64,7 @@ form_rules:
   - id: incomplete_extension
     joint: left_elbow
     phase: ready
-    condition: "left_elbow < 155"
+    condition: "left_elbow < 150 and right_elbow < 150"
     severity: minor
     feedback: "Extend your arm fully at the bottom"
     weight: 0.25

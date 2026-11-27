@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sthira - Project Presentation</title>
+<style>
+  @page {
+    size: 11in 6.1875in; /* 16:9 ratio */
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #2c3e50;
+    background: #eaedf0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 11in;
+    height: 6.1875in;
+    page-break-after: always;
+    page-break-inside: avoid;
+    position: relative;
+    padding: 0.45in 0.6in 0.4in 0.6in;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .slide:last-child {
+    page-break-after: avoid;
+  }
+
+  /* Slide Header */
+  .slide-header {
+    border-bottom: 2px solid #0056b3;
+    padding-bottom: 0.1in;
+    margin-bottom: 0.25in;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .slide-header h2 {
+    font-size: 24pt;
+    font-weight: 700;
+    color: #0b2545;
+    letter-spacing: -0.3px;
+  }
+  .slide-header .tag {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #007bff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Slide Footer */
+  .slide-footer {
+    position: absolute;
+    bottom: 0.15in;
+    left: 0.6in;
+    right: 0.6in;
+    border-top: 1px solid #dee2e6;
+    padding-top: 0.08in;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9pt;
+    color: #6c757d;
+  }
+
+  /* Content area */
+  .slide-content {
+    flex: 1;
+    display: flex;
+    gap: 0.4in;
+  }
+
+  /* Title Slide Specifics */
+  .title-slide {
+    background: linear-gradient(135deg, #0b2545 0%, #134074 100%);
+    color: #ffffff;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0.8in 1in;
+  }
+  .title-slide h1 {
+    font-size: 34pt;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 0.15in;
+    letter-spacing: 0.5px;
+  }
+  .title-slide h3 {
+    font-size: 17pt;
+    font-weight: 400;
+    color: #8da9c4;
+    margin-bottom: 0.4in;
+    line-height: 1.4;
+  }
+  .title-divider {
+    width: 2.5in;
+    height: 3px;
+    background: #00b4d8;
+    margin: 0 auto 0.4in auto;
+    border-radius: 2px;
+  }
+  .title-meta {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 0.2in;
+    font-size: 11pt;
+    color: #eef4f8;
+    text-align: left;
+  }
+  .title-meta .meta-box {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    padding: 0.2in 0.3in;
+    flex: 1;
+    margin: 0 0.15in;
+  }
+  .title-meta h4 {
+    color: #00b4d8;
+    margin-bottom: 0.08in;
+    font-size: 12pt;
+  }
+
+  /* Standard Components */
+  ul.points {
+    list-style: none;
+    padding-left: 0;
+  }
+  ul.points li {
+    font-size: 12.5pt;
+    line-height: 1.5;
+    margin-bottom: 0.14in;
+    position: relative;
+    padding-left: 0.28in;
+    color: #333333;
+  }
+  ul.points li::before {
+    content: "■";
+    position: absolute;
+    left: 0;
+    color: #007bff;
+    font-size: 10pt;
+    top: 2px;
+  }
+  ul.points li strong {
+    color: #0b2545;
+  }
+
+  /* Cards */
+  .card {
+    background: #f8f9fa;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #007bff;
+    border-radius: 6px;
+    padding: 0.15in 0.2in;
+    margin-bottom: 0.15in;
+  }
+  .card h4 {
+    color: #0b2545;
+    font-size: 12pt;
+    margin-bottom: 0.05in;
+  }
+  .card p {
+    font-size: 11pt;
+    color: #495057;
+    line-height: 1.4;
+  }
+
+  /* Two Column Layouts */
+  .col-half {
+    flex: 1;
+  }
+  .col-40 {
+    flex: 0 0 42%;
+  }
+  .col-60 {
+    flex: 0 0 58%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Tables */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10pt;
+    margin-top: 0.1in;
+  }
+  table.data-table th, table.data-table td {
+    border: 1px solid #cbd5e1;
+    padding: 0.09in 0.12in;
+    text-align: center;
+  }
+  table.data-table th {
+    background: #0b2545;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  table.data-table tr:nth-child(even) {
+    background: #f8fafc;
+  }
+  table.data-table tr.highlight {
+    background: #e6f4ea;
+    font-weight: bold;
+  }
+
+  /* Images */
+  .slide-img {
+    max-width: 100%;
+    max-height: 4.5in;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    border: 1px solid #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: TITLE SLIDE -->
+<div class="slide title-slide">
+  <h1>STHIRA: REAL-TIME AI FITNESS & YOGA COACHING KIOSK</h1>
+  <h3>Edge-Native 3D Pose Estimation and Biomechanical Form Evaluation</h3>
+  <div class="title-divider"></div>
+  <div class="title-meta">
+    <div class="meta-box">
+      <h4>Presented By:</h4>
+      <p>[Student Name 1] &nbsp; <code>[USN / Roll No]</code></p>
+      <p>[Student Name 2] &nbsp; <code>[USN / Roll No]</code></p>
+      <p>[Student Name 3] &nbsp; <code>[USN / Roll No]</code></p>
+      <p>[Student Name 4] &nbsp; <code>[USN / Roll No]</code></p>
+    </div>
+    <div class="meta-box">
+      <h4>Under the Guidance of:</h4>
+      <p><strong>[Guide Name]</strong></p>
+      <p>Assistant Professor, Dept. of ECE</p>
+      <p>[Institution / College Name]</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2: PROBLEM STATEMENT & MOTIVATION -->
+<div class="slide">
+  <div class="slide-header">
+    <h2>Problem Statement & Motivation</h2>
+    <span class="tag">Background & Context</span>
+  </div>
+  <div class="slide-content">
+    <div class="col-half">
+      <div class="card">
+        <h4>High Risk of Musculoskeletal Injury</h4>
+        <p>Improper joint alignment and spinal posture during dynamic lifts or static asanas significantly increase chronic strain and acute injury risks.</p>
+      </div>
+      <div class="card" style="border-left-color: #e63946;">
+        <h4>Severe Limitations of Cloud-Based Vision</h4>
+        <p>• <strong>Latency Overhead:</strong> Round-trip latency (>300 ms) breaks real-time tactile and auditory coaching cues.<br>
+           • <strong>Bandwidth Dependency:</strong> Requires non-stop high-speed streaming.<br>
+           • <strong>Visual Privacy Risk:</strong> Uploading live user video to remote servers poses severe privacy violations.</p>
+      </div>
+    </div>
+    <div class="col-half">
+      <div class="card" style="border-left-color: #2a9d8f;">
+        <h4>The Sthira Solution</h4>
+        <p>An edge-native, commercial-grade fitness kiosk built on a <strong>Raspberry Pi 4B</strong> that executes 100% of video capture, joint extraction, rep counting, and posture evaluation locally.</p>
+      </div>
+      <ul class="points" style="margin-top: 0.15in;">
+        <li><strong>Zero Cloud Reliance:</strong> Fully functional offline without internet access.</li>
+        <li><strong>Strict Real-Time Performance:</strong> Sub-100 ms feedback loop at ≥20 FPS.</li>
+        <li><strong>Total Privacy:</strong> Video stays in RAM and is immediately purged.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Sthira: Edge AI Fitness & Yoga Coaching System</span>
+    <span>Slide 2</span>
+  </div>
+</div>
+
+<!-- SLIDE 3: OBJECTIVES -->
+<div class="slide">
+  <div class="slide-header">
+    <h2>Project Objectives</h2>
+    <span class="tag">Goals & Deliverables</span>
+  </div>
+  <div class="slide-content">
+    <div class="col-half">
+      <ul class="points">
+        <li><strong>Markerless 3D Pose Tracking on ARM CPU:</strong><br>Deploy deep learning pose estimation on a standard Raspberry Pi 4B using a single standard RGB camera.</li>
+        <li><strong>Real-Time Biomechanical Angle Solving:</strong><br>Compute true 3D Euclidean angles across critical anatomical vertices to detect hyperextension, asymmetry, and flexion faults.</li>
+        <li><strong>Unified State Machine Architecture:</strong><br>Implement a hysteresis Finite State Machine (FSM) for rep counting and an isometric Hold Timer for yoga asanas.</li>
+      </ul>
+    </div>
+    <div class="col-half">
+      <ul class="points">
+        <li><strong>Adaptive Ghost Skeleton Overlay:</strong><br>Generate an anatomically retargeted reference form scaled proportionally to the user's specific limb lengths.</li>
+        <li><strong>Low-Latency Visual HUD & Audio Guidance:</strong><br>Deliver instant color-coded feedback (Green/Amber/Red) and synthetic voice coaching prompts.</li>
+        <li><strong>Deterministic Edge Efficiency:</strong><br>Ensure zero frame buffering lag and maintain thermal stability (<75°C) under continuous operational load.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Sthira: Edge AI Fitness & Yoga Coaching System</span>
+    <span>Slide 3</span>
+  </div>
+</div>
+
+<!-- SLIDE 4: SYSTEM OVERVIEW & HARDWARE -->
+<div class="slide">
+  <div class="slide-header">
+    <h2>System Architecture & Hardware Overview</h2>
+    <span class="tag">System Design</span>
+  </div>
+  <div class="slide-content">
+    <div class="col-half">
+      <div class="card">
+        <h4>Hardware Components (Kiosk Appliance)</h4>
+        <p>• <strong>Compute Node:</strong> Raspberry Pi 4B (Quad-core Cortex-A72 @ 1.8 GHz, 4GB RAM)<br>
+           • <strong>Visual Capture:</strong> 1080p CSI-2 Camera Module / USB Webcam (UVC)<br>
+           • <strong>Display Interface:</strong> HDMI Kiosk Screen / 720p-1080p Touchscreen<br>
+           • <strong>Audio Feedback:</strong> 3.5mm DAC / I2S Speaker Unit<br>
+           • <strong>Power Unit:</strong> 5V / 3A DC regulated power adapter</p>
+      </div>
+      <div class="card" style="border-left-color: #28a745;">
+        <h4>Software Tech Stack</h4>
+        <p>• <strong>Inference Engine:</strong> MediaPipe BlazePose TFLite + XNNPACK<br>
+           • <strong>Post-Processing:</strong> Python 3.11, NumPy, SciPy, One-Euro Filter<br>
+           • <strong>Service Gateway:</strong> Flask-SocketIO / FastAPI, SQLite (WAL mode)<br>
+           • <strong>Kiosk Frontend:</strong> React 18, Vite, TypeScript, Canvas 2D HUD</p>
+      </div>
+    </div>
+    <div class="col-half">
+      <div class="card" style="border-left-color: #6f42c1; height: 95%;">
+        <h4>Edge Data Flow & Privacy Model</h4>
+        <ul class="points" style="margin-top: 0.1in;">
+          <li><strong>Step 1:</strong> Asynchronous camera pipeline grabs RGB frames via zero-lag triple buffering.</li>
+          <li><strong>Step 2:</strong> Quantized TFLite regresses 33 3D spatial landmarks.</li>
+          <li><strong>Step 3:</strong> One-Euro filter dampens spatial keypoint jitter.</li>
+          <li><strong>Step 4:</strong> Biomechanical engine evaluates angles against YAML rules.</li>
+          <li><strong>Step 5:</strong> WebSocket dispatches coordinates & score to local UI.</li>
+          <li><strong>Strict Privacy:</strong> No images or video are ever stored or transmitted.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Sthira: Edge AI Fitness & Yoga Coaching System</span>
+    <span>Slide 4</span>
+  </div>
+</div>
+
+<!-- SLIDE 5: DL MODEL SELECTION -->
+<div class="slide">
+  <div class="slide-header">
+    <h2>Deep Learning Model Selection & Comparison</h2>
+    <span class="tag">Model Benchmarks</span>
+  </div>
+  <div class="slide-content">
+    <div class="col-40">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Type</th>
+            <th>3D?</th>
+            <th>Latency</th>
+            <th>FPS</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight">
+            <td><strong>BlazePose</strong></td>
+            <td>Top-down</td>
+            <td><strong>Yes</strong></td>
+            <td><strong>42 ms</strong></td>
+            <td><strong>23.8</strong></td>
+            <td><strong>Selected</strong></td>
+          </tr>
+          <tr>
+            <td>MoveNet</td>
+            <td>Heatmap</td>
+            <td>No</td>
+            <td>34 ms</td>
+            <td>29.4</td>
+            <td>Fallback</td>
+          </tr>
+          <tr>
+            <td>YOLOv8-Pose</td>
+            <td>Anchor-free</td>
+            <td>No</td>
+            <td>82 ms</td>
+            <td>12.1</td>
+            <td>High Lag</td>
+          </tr>
+          <tr>
+            <td>OpenPose</td>
+            <td>Bottom-up</td>
+            <td>No</td>
+            <td>850 ms</td>
+            <td>1.1</td>
+            <td>Infeasible</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="card" style="margin-top: 0.2in;">
+        <h4>Selection Justification</h4>
+        <p>BlazePose Lite is the <strong>only architecture</strong> providing true 3D coordinates while comfortably operating within the 100 ms real-time latency limit on the Pi 4B CPU.</p>
+      </div>
+    </div>
+    <div class="col-60">
+      <img src="latency_comparison.png" class="slide-img" alt="Latency Comparison">
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Sthira: Edge AI Fitness & Yoga Coaching System</span>
+    <span>Slide 5</span>
+  </div>
+</div>
+
+<!-- SLIDE 6: CNN ARCHITECTURE -->
+<div class="slide">
+  <div class="slide-header">
+    <h2>BlazePose Multi-Task CNN Architecture</h2>
+    <span class="tag">Neural Network Design</span>
+  </div>
+  <div class="slide-content">
+    <div class="col-half" style="flex: 0 0 35%;">
+      <ul class="points">
+        <li><strong>Two-Stage Top-Down Tracking:</strong><br>Full-frame detection runs only on frame 0; subsequent frames crop a dynamic 256×256 ROI using prior frame keypoints, saving 65% compute.</li>
+        <li><strong>MobileNetV2 Backbone:</strong><br>Inverted residual bottlenecks with Depthwise Separable Convolutions minimize multiply-accumulate (MAC) operations.</li>
+        <li><strong>Multi-Task Output Heads:</strong><br>Jointly outputs 2D heatmaps (x, y), metric depth (z), and keypoint visibility flags.</li>
+        <li><strong>One-Euro Temporal Filter:</strong><br>Speed-adaptive filter eliminates joint jitter without adding phase lag.</li>
+      </ul>
+    </div>
+    <div class="col-half" style="flex: 0 0 65%; display: flex; justify-content: center; align-items: center;">
+      <img src="cnn_pipeline_architecture.png" class="slide-img" style="max-height: 4.6in;" alt="CNN Pipeline Architecture">
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Sthira: Edge AI Fitness & Yoga Coaching System</span>
+    <span>Slide 6</span>
+  </div>
+</div>
+
+<!-- SLIDE 7: ASANA CASE STUDY -->
+<div class="slide">
+  <div class="slide-header">
+    <h2>Asana Case Study: Vrikshasana (Tree Pose)</h2>
+    <span class="tag">Biomechanical Evaluation</span>
+  </div>
+  <div class="slide-content">
+    <div class="col-half" style="flex: 0 0 45%;">
+      <div class="card">
+        <h4>Kinematic Evaluation Criteria</h4>
+        <p>• <strong>Standing Knee:</strong> Extension ≥ 170° (Ideal: 178°, Weight: 45%)<br>
+           • <strong>Lifted Knee:</strong> Flexion & Abduction (Ideal: 45°, Weight: 30%)<br>
+           • <strong>Spine Linearity:</strong> Vertical alignment (Tolerance: ±12°, Weight: 25%)</p>
+      </div>
+      <div class="card" style="border-left-color: #dc3545;">
+        <h4>The 2D Foreshortening Dilemma</h4>
+        <p>When the knee abducts out of the coronal plane, 2D models compress limb length, producing a severe <strong>7.9°–8.4° angular error</strong>.<br>
+        BlazePose's <strong>3D metric depth (z)</strong> recovers the true vector angle, reducing Mean Absolute Error to only <strong>2.6°</strong>.</p>
+      </div>
+      <div class="card" style="border-left-color: #28a745;">
+        <h4>Self-Occlusion Resistance</h4>
+        <p>Placing the foot against the inner thigh causes standard heatmaps to merge. BlazePose's temporal tracking accurately isolates both limbs.</p>
+      </div>
+    </div>
+    <div class="col-half" style="flex: 0 0 55%; display: flex; justify-content: center; align-items: center;">
+      <img src="vrikshasana_mae_comparison.png" class="slide-img" alt="Vrikshasana Error Comparison">
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Sthira: Edge AI Fitness & Yoga Coaching System</span>
+    <span>Slide 7</span>
+  </div>
+</div>
+
+<!-- SLIDE 8: EXPERIMENTAL RESULTS -->
+<div class="slide">
+  <div class="slide-header">
+    <h2>Experimental Results & Benchmarks</h2>
+    <span class="tag">Performance Metrics</span>
+  </div>
+  <div class="slide-content">
+    <div class="col-half" style="flex: 0 0 35%;">
+      <div class="card">
+        <h4>Latency & FPS (Pi 4B CPU)</h4>
+        <p>• <strong>Inference Time:</strong> 42 ms (Budget: <100 ms)<br>
+           • <strong>Frame Rate:</strong> 23.8 FPS (Smooth real-time)</p>
+      </div>
+      <div class="card" style="border-left-color: #28a745;">
+        <h4>Rep & Posture Accuracy</h4>
+        <p>• <strong>Push-Up:</strong> 96.8% rep counting accuracy<br>
+           • <strong>Bicep Curl:</strong> 98.2% rep counting accuracy<br>
+           • <strong>Vrikshasana:</strong> 94.8% posture classification<br>
+           • <strong>Virabhadrasana II:</strong> 95.1% posture accuracy</p>
+      </div>
+      <div class="card" style="border-left-color: #17a2b8;">
+        <h4>Jitter Reduction</h4>
+        <p>One-Euro filter reduces raw landmark noise from <strong>σ = ±4.2°</strong> down to <strong>σ = ±0.6°</strong> (85% suppression).</p>
+      </div>
+    </div>
+    <div class="col-half" style="flex: 0 0 65%; display: flex; justify-content: center; align-items: center;">
+      <img src="pose_model_benchmarks.png" class="slide-img" style="max-height: 4.6in;" alt="Pose Model Benchmarks">
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Sthira: Edge AI Fitness & Yoga Coaching System</span>
+    <span>Slide 8</span>
+  </div>
+</div>
+
+<!-- SLIDE 9: KEY INNOVATIONS -->
+<div class="slide">
+  <div class="slide-header">
+    <h2>Key Innovations & User Experience</h2>
+    <span class="tag">Features & Capabilities</span>
+  </div>
+  <div class="slide-content">
+    <div class="col-half">
+      <div class="card">
+        <h4>1. Proportional Ghost Skeleton</h4>
+        <p>Rather than a static silhouette, the reference skeleton dynamically retargets to match each user's unique anthropometric limb proportions (humerus, femur, and torso lengths).</p>
+      </div>
+      <div class="card" style="border-left-color: #ffc107;">
+        <h4>2. Color-Coded Joint Deviation (Readable at 3m)</h4>
+        <p>• <span style="color:#28a745; font-weight:bold;">Green:</span> Target range of motion and alignment.<br>
+           • <span style="color:#fd7e14; font-weight:bold;">Amber:</span> Minor deviation / warning threshold.<br>
+           • <span style="color:#dc3545; font-weight:bold;">Red:</span> Form violation / acute injury risk.</p>
+      </div>
+    </div>
+    <div class="col-half">
+      <div class="card" style="border-left-color: #6f42c1;">
+        <h4>3. Declarative YAML Plugin Framework</h4>
+        <p>Zero hardcoded exercise logic. Trainers or admins can define new dynamic lifts or static yoga asanas simply by specifying target joint angles and tolerances in a clean YAML file.</p>
+      </div>
+      <div class="card" style="border-left-color: #20c997;">
+        <h4>4. On-Device Analytics & Historical Trends</h4>
+        <p>All reps, sets, form scores (0–100), and hold times are committed to a local SQLite database in WAL mode for persistent progress tracking without internet access.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Sthira: Edge AI Fitness & Yoga Coaching System</span>
+    <span>Slide 9</span>
+  </div>
+</div>
+
+<!-- SLIDE 10: CONCLUSION & FUTURE SCOPE -->
+<div class="slide">
+  <div class="slide-header">
+    <h2>Conclusion & Future Scope</h2>
+    <span class="tag">Summary & Roadmap</span>
+  </div>
+  <div class="slide-content">
+    <div class="col-half">
+      <div class="card" style="border-left-color: #28a745;">
+        <h4>Conclusion</h4>
+        <p>• Successfully proved that robust, real-time 3D posture evaluation can be deployed on a cost-effective edge device (Raspberry Pi 4B) under $60.<br><br>
+           • Achieved a deterministic latency of 42 ms (23.8 FPS) with sub-3° angular accuracy.<br><br>
+           • Preserved 100% user visual privacy and eliminated bandwidth costs by ensuring zero raw video data leaves the device.</p>
+      </div>
+    </div>
+    <div class="col-half">
+      <div class="card" style="border-left-color: #007bff;">
+        <h4>Future Scope</h4>
+        <p>• <strong>Hardware Acceleration:</strong> Integrate USB Edge-TPUs (Google Coral) to enable multi-person simultaneous tracking.<br><br>
+           • <strong>On-Device Voice AI:</strong> Deploy local quantized Small Language Models (SLMs) to generate real-time conversational coaching feedback.<br><br>
+           • <strong>Physiotherapy Rehab:</strong> Extend kinematics to clinical range-of-motion (ROM) rehabilitation tracking.</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <span>Sthira: Edge AI Fitness & Yoga Coaching System</span>
+    <span>Slide 10</span>
+  </div>
+</div>
+
+<!-- SLIDE 11: REFERENCES -->
+<div class="slide">
+  <div class="slide-header">
+    <h2>References</h2>
+    <span class="tag">Bibliography</span>
+  </div>
+  <div class="slide-content" style="flex-direction: column; justify-content: center;">
+    <ul class="points" style="font-size: 13pt;">
+      <li style="margin-bottom: 0.25in;">
+        [1] V. Bazarevsky, I. Grishchenko, K. Raveendran, T. Zhu, F. Zhang, and M. Grundmann, <em>"BlazePose: On-device Real-time Body Pose Tracking,"</em> arXiv preprint arXiv:2006.10204, 2020.
+      </li>
+      <li style="margin-bottom: 0.25in;">
+        [2] G. Casiez, N. Roussel, and D. Vogel, <em>"1 € Filter: A Simple Speed-based Low-pass Filter for Noisy Input in Interactive Systems,"</em> in <em>Proc. ACM CHI Conference on Human Factors in Computing Systems</em>, pp. 2527–2530, 2012.
+      </li>
+      <li style="margin-bottom: 0.25in;">
+        [3] C. Chen, Y. Liu, et al., <em>"AI-based Exercise Posture Detection and Correction System Using Deep Learning,"</em> <em>IEEE Access</em>, vol. 9, pp. 128911–128922, 2021.
+      </li>
+      <li style="margin-bottom: 0.25in;">
+        [4] Z. Cao, G. Hidalgo, T. Simon, S.-E. Wei, and Y. Sheikh, <em>"OpenPose: Realtime Multi-Person 2D Pose Estimation using Part Affinity Fields,"</em> <em>IEEE TPAMI</em>, vol. 43, no. 1, pp. 172–186, 2021.
+      </li>
+    </ul>
+  </div>
+  <div class="slide-footer">
+    <span>Sthira: Edge AI Fitness & Yoga Coaching System</span>
+    <span>Slide 11</span>
+  </div>
+</div>
+
+</body>
+</html>

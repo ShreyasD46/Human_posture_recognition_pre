@@ -118,8 +118,8 @@ function SessionSummary({ summary, onDone, onRetry }) {
         {/* Tips */}
         {summary.tips?.length > 0 && (
           <div style={{ marginBottom: 28 }}>
-            <h3 style={{ fontSize: 16, fontWeight: 800, marginBottom: 12, color: "var(--text-2)",
-              textTransform: "uppercase", letterSpacing: "0.06em", fontSize: 12 }}>
+            <h3 style={{ fontSize: 13, fontWeight: 800, marginBottom: 12, color: "var(--text-2)",
+              textTransform: "uppercase", letterSpacing: "0.06em" }}>
               🤖 AI Coach Recommendations
             </h3>
             <ul className="tip-list">
@@ -201,9 +201,18 @@ export default function SessionView() {
         socket.emit("start_session", { exercise_id: poseId, pose_name: poseId, voice_mode: voiceMode });
     });
 
+    const handleKeyDown = (e) => {
+      if (e.code === "Space" && phaseRef.current === "calibrating") {
+        e.preventDefault();
+        startSession();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
     return () => {
       clearInterval(timerRef.current);
       cancel();
+      window.removeEventListener("keydown", handleKeyDown);
       ["session_started","feedback","session_summary","session_error","reconnect"].forEach((e) => socket.off(e));
       disconnectSocket();
     };
@@ -221,7 +230,7 @@ export default function SessionView() {
     setVisibleOk(visible);
     if (phaseRef.current === "calibrating") {
       calibrationStreakRef.current = visible ? calibrationStreakRef.current + 1 : 0;
-      if (calibrationStreakRef.current >= 20) startSession();
+      if (calibrationStreakRef.current >= 8) startSession();
       return;
     }
     if (phaseRef.current === "monitoring" && landmarks)
@@ -333,16 +342,35 @@ export default function SessionView() {
               problemJoints={feedback?.problem_joints}
               feedbackCue={feedback?.speak?.[0]}
               refinedLandmarks={feedback?.refined_landmarks}
+              isUpperBodyOnly={isGym || exerciseInfo?.category === "gym" || ["sitting_posture", "bicep_curl", "lateral_raise", "bench_press"].includes(poseId)}
             />
 
             {/* Calibrating overlay */}
             {phase === "calibrating" && (
               <div className="calibration-note" style={{ marginTop: 14 }}>
-                {visibleOk
-                  ? "✅ Full body detected! Hold steady — starting in 3… 2… 1…"
-                  : exerciseInfo?.camera_view === "side"
-                  ? "↩️ Turn sideways to the camera until your full side profile is visible."
-                  : "⬅️ Step back until your shoulders, hips, knees and ankles are all in frame."}
+                <div style={{ marginBottom: 10 }}>
+                  {visibleOk
+                    ? "✅ Body detected! Calibrating… Starting automatically in a moment."
+                    : exerciseInfo?.camera_view === "side"
+                    ? "↩️ Position camera to view your active side profile."
+                    : isGym
+                    ? "💪 Ensure your active arms/torso are visible in frame."
+                    : "⬅️ Step back until your shoulders and hips are in frame."}
+                </div>
+                <button
+                  className="btn btn-primary"
+                  onClick={startSession}
+                  style={{
+                    padding: "9px 24px",
+                    fontSize: 14,
+                    fontWeight: 700,
+                    borderRadius: "var(--r-full)",
+                    boxShadow: "0 4px 12px rgba(0, 123, 255, 0.35)",
+                    cursor: "pointer",
+                  }}
+                >
+                  ▶️ Start Workout Now (Press Space)
+                </button>
               </div>
             )}
 

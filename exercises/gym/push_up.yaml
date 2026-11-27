@@ -5,44 +5,46 @@ muscle_groups: [chest, triceps, anterior_deltoids, core]
 difficulty: beginner
 camera_view: side
 min_detection_confidence: 0.55
-required_joints: [left_elbow, left_shoulder, left_hip]
-instructions: "Position camera to your side. Start in a high plank with arms extended, body forming a straight line from shoulders to ankles. Lower chest until elbows reach 90 degrees, then press back up."
+required_joints: [left_elbow, right_elbow, left_shoulder, right_shoulder, left_hip, right_hip]
+instructions: "Position camera to your side profile. Start in a high plank with arms extended. Lower chest until elbows reach ~90 degrees, then press back up."
 
 phases:
   - id: ready
     description: High plank position
     target_angles:
-      left_elbow: { ideal: 165.0, tolerance: 15.0, weight: 1.0 }
-      left_hip: { ideal: 170.0, tolerance: 15.0, weight: 1.0 }
+      left_elbow: { ideal: 165.0, tolerance: 15.0, weight: 0.5 }
+      right_elbow: { ideal: 165.0, tolerance: 15.0, weight: 0.5 }
+      left_hip: { ideal: 170.0, tolerance: 15.0, weight: 0.5 }
     transition:
       next_phase: descending
-      condition: "left_elbow < 150"
+      condition: "left_elbow < 150 or right_elbow < 150"
 
   - id: descending
     description: Lowering chest toward floor
     transition:
       next_phase: bottom
-      condition: "left_elbow <= 90 and left_hip > 160"
+      condition: "(left_elbow <= 95 or right_elbow <= 95) and (left_hip > 135 or right_hip > 135)"
       rollback_phase: ready
-      rollback_condition: "left_elbow > 160"
+      rollback_condition: "left_elbow > 160 and right_elbow > 160"
 
   - id: bottom
     description: Inflection point at 90 degrees
     target_angles:
-      left_elbow: { ideal: 85.0, tolerance: 15.0, weight: 1.0 }
-      left_hip: { ideal: 170.0, tolerance: 15.0, weight: 1.0 }
+      left_elbow: { ideal: 85.0, tolerance: 15.0, weight: 0.5 }
+      right_elbow: { ideal: 85.0, tolerance: 15.0, weight: 0.5 }
+      left_hip: { ideal: 170.0, tolerance: 15.0, weight: 0.5 }
     transition:
       next_phase: ascending
-      condition: "left_elbow > 100"
+      condition: "left_elbow > 100 or right_elbow > 100"
 
   - id: ascending
     description: Pressing back up
     transition:
       next_phase: ready
-      condition: "left_elbow > 160 and left_shoulder > 40 and left_hip > 160"
+      condition: "(left_elbow > 155 or right_elbow > 155) and (left_hip > 135 or right_hip > 135)"
 
 rep_rules:
-  count_on_phase: completed
+  count_on_phase: ready
   half_rep_count: true
   min_rep_duration_seconds: 0.6
   target_tempo:

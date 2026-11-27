@@ -9,9 +9,12 @@ import "./PoseDemo.css";
 export default function PoseDemo({ poseId, poseInfo, onReady }) {
   const [countdown, setCountdown] = useState(null);   // null | 3 | 2 | 1 | "go"
   const [countdownLeaving, setCountdownLeaving] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   // Map poseId to the generated illustration files
   const illustrationSrc = `/${poseId}_illustration.jpg`;
+  const isGym = poseInfo?.category === "gym";
+  const displayName = poseInfo?.name || poseInfo?.label || (isGym ? "Gym Exercise" : "Yoga Pose");
 
   // Countdown logic
   useEffect(() => {
@@ -41,21 +44,41 @@ export default function PoseDemo({ poseId, poseInfo, onReady }) {
   return (
     <>
       <div className="demo-overlay">
-        <span className="demo-label-pulse">Watch the demo</span>
+        <span className="demo-label-pulse">{isGym ? "Exercise Briefing" : "Watch the demo"}</span>
 
         <div className="demo-figure-container">
-          <img 
-            src={illustrationSrc} 
-            alt={poseInfo?.label || "Yoga Pose"} 
-            style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '24px' }}
-          />
+          {!imgError ? (
+            <img 
+              src={illustrationSrc} 
+              alt={displayName} 
+              onError={() => setImgError(true)}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '24px' }}
+            />
+          ) : (
+            <div style={{
+              width: '100%', height: '100%', borderRadius: '24px',
+              background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)',
+              display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+              border: '2px solid rgba(255,255,255,0.1)', padding: 20, textAlign: 'center'
+            }}>
+              <div style={{ fontSize: 64, marginBottom: 12 }}>{isGym ? "🏋️" : "🧘"}</div>
+              <div style={{ fontSize: 20, fontWeight: 800, color: '#f8fafc', marginBottom: 6 }}>{displayName}</div>
+              {poseInfo?.muscle_groups && (
+                <div style={{ fontSize: 13, color: '#94a3b8' }}>
+                  Target: {poseInfo.muscle_groups.join(", ")}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="demo-info">
-          <h2>{poseInfo?.label || "Yoga Pose"}</h2>
+          <h2>{displayName}</h2>
           <p>{poseInfo?.instructions || ""}</p>
           <div className="target-hold">
-            Target hold: {poseInfo?.hold_time_target || 15}s
+            {isGym 
+              ? "Target: Dynamic Repetitions & Form Scoring" 
+              : `Target hold: ${poseInfo?.hold_time_target || 15}s`}
           </div>
         </div>
 
